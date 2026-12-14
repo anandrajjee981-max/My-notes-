@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>Git &amp; GitHub Complete Guide (Hinglish)</title>
+<meta name="claude:search" content="Handwritten notebook-style Hinglish guide to Git and GitHub, from installation and config to branches, merge conflicts, stash, pull requests and team collaboration. Looks like a ruled school notebook with sticky notes and code snippets. Also a Git cheat sheet or tutorial.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ec;--ink:#243b6b;--line:#cfe0f0;--margin:#e58a8a;--accent:#c2410c;--card:#fffdf6;--yel:#fff3a8;--pink:#ffd6d6;--grn:#d5f2d0;--code:#1f2a44;--codeink:#f6e7b4;--shadow:rgba(0,0,0,.15);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1f2a;--ink:#e8e2cf;--line:#2a3142;--margin:#8a4a4a;--accent:#ffa760;--card:#232838;--yel:#5a5220;--pink:#5a2a2e;--grn:#24472a;--code:#0f1320;--codeink:#f6e7b4;--shadow:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#1b1f2a;--ink:#e8e2cf;--line:#2a3142;--margin:#8a4a4a;--accent:#ffa760;--card:#232838;--yel:#5a5220;--pink:#5a2a2e;--grn:#24472a;--code:#0f1320;--codeink:#f6e7b4;--shadow:rgba(0,0,0,.5)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:'Kalam','Segoe Print','Comic Sans MS',cursive;font-size:18px;line-height:32px;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 auto 0 56px;width:2px;background:var(--margin);opacity:.7;pointer-events:none}
+main{max-width:860px;margin:0 auto;padding:24px 18px 70px 76px}
+h1,h2,h3{font-family:'Caveat','Segoe Script',cursive;line-height:1.1;margin:0}
+h1{font-size:clamp(40px,8vw,68px);color:var(--accent);transform:rotate(-1.5deg);margin:18px 0 4px}
+.sub{font-size:20px;margin-bottom:18px}
+h2{font-size:clamp(32px,6vw,44px);margin:50px 0 10px;display:inline-block;border-bottom:4px wavy var(--accent);padding-bottom:2px}
+h2 small{font-size:.6em;opacity:.7}
+h3{font-size:28px;margin:22px 0 4px;color:var(--accent)}
+p{margin:8px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+nav a{font-family:'Caveat',cursive;font-size:21px;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:0 12px;line-height:30px;background:var(--card)}
+nav a:hover{background:var(--yel)}
+pre{background:var(--code);color:var(--codeink);border-radius:6px 14px 8px 12px;padding:10px 14px;margin:10px 0;font:15px/24px ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;box-shadow:3px 4px 0 var(--shadow)}
+pre .c{color:#8fb3ff}
+code{background:var(--yel);color:#3a2a00;border-radius:4px;padding:0 6px;font:15px ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) code{color:#fff3c0}}
+.note,.warn,.ok{position:relative;padding:12px 16px;margin:16px 0;line-height:28px;border-radius:3px 12px 4px 10px;box-shadow:3px 4px 6px var(--shadow);transform:rotate(-.6deg)}
+.note{background:var(--yel)}.warn{background:var(--pink);transform:rotate(.6deg)}.ok{background:var(--grn)}
+.note b.t,.warn b.t,.ok b.t{font-family:'Caveat',cursive;font-size:24px;display:block;line-height:26px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:12px 20px;margin:14px 0;box-shadow:4px 5px 0 var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;min-width:100%;background:var(--card)}
+th,td{border:2px solid var(--ink);padding:2px 10px;text-align:left;line-height:28px;vertical-align:top}
+th{font-family:'Caveat',cursive;font-size:23px;background:var(--yel)}
+td code{white-space:nowrap}
+ul,ol{padding-left:26px;margin:6px 0}
+.who{font-family:'Caveat',cursive;font-size:24px;color:var(--accent)}
+.diag{white-space:pre;font:15px/22px ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:2px dashed var(--ink);padding:10px 14px;margin:12px 0;overflow-x:auto;line-height:24px}
+footer{margin-top:50px;font-family:'Caveat',cursive;font-size:26px;text-align:center}
+@media (max-width:560px){body{font-size:17px}body::before{left:30px}main{padding:16px 12px 60px 44px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Git &amp; GitHub ✍️</h1>
+<nav>
+<a href="#kya">1 Git kya hai</a><a href="#install">2 Install</a><a href="#config">3 Config</a><a href="#basics">4 Basics</a><a href="#ignore">5 .gitignore</a><a href="#undo">6 Undo</a><a href="#branch">7 Branches</a><a href="#merge">8 Merge</a><a href="#stash">9 Stash</a><a href="#github">10 GitHub</a><a href="#team">11 Team Work</a><a href="#pr">12 Pull Request</a><a href="#cheat">13 Cheat Sheet</a>
+</nav>
+
+<h2 id="kya">1. Git aur GitHub kya hain?</h2>
+<p><b>Git</b> ek <b>version control system</b> hai. Matlab ye aapke code ke har change ko save karta rehta hai, jaise game ke checkpoints. Galti ho gayi? Purane checkpoint pe wapas chalo.</p>
+<p><b>GitHub</b> ek website hai jahan aap apna Git wala code online rakhte ho, taaki team ke saath share kar sako. Git = tool (laptop pe), GitHub = online ghar (internet pe).</p>
+<div class="note"><b class="t">Yaad rakho</b>Git aur GitHub alag cheezein hain. Git bina GitHub ke chal sakta hai. Alternatives: GitLab, Bitbucket.</div>
+
+<h2 id="install">2. Git Install karna</h2>
+<div class="grid">
+<div class="card"><h3>Windows</h3><p><code>git-scm.com</code> se installer download karo, Next Next karke install. Editor option mein VS Code chun lo.</p></div>
+<div class="card"><h3>macOS</h3><pre>brew install git</pre><p>Ya terminal mein <code>git --version</code> likho, Xcode tools khud install ho jayenge.</p></div>
+<div class="card"><h3>Linux</h3><pre>sudo apt install git</pre><p>Fedora pe <code>sudo dnf install git</code>.</p></div>
+</div>
+<p>Install check karne ke liye terminal (CMD / Git Bash) kholo:</p>
+<pre>git --version</pre>
+
+<h2 id="config">3. Pehli baar Config <small>(sirf ek baar)</small></h2>
+<p>Git install ke baad ye commands CMD pe likho. Ye batate hain ki commit kisne kiya.</p>
+<pre>git config --global user.name "Apna Naam"
+git config --global user.email "you@example.com"
+git config --global core.editor "code --wait"
+git config --global core.autocrlf true   <span class="c"># Windows. Mac/Linux pe: input</span>
+git config --global init.defaultBranch main
+git config --list                        <span class="c"># sab settings dekho</span></pre>
+<div class="warn"><b class="t">Dhyan do</b>GitHub pe jo email use kiya hai wahi user.email mein daalo, warna contributions tumhare profile pe nahi dikhenge.</div>
+<p><b>Useful VS Code Extensions:</b> <code>GitLens</code> / <code>Git Blame</code> (kisne kaunsi line likhi), <code>Git-autoconfig</code>.</p>
+
+<h2 id="basics">4. Basics: init, add, commit</h2>
+<p>Jab bhi aap folder banate ho, Git ko uske baare mein kuch nahi pata hota. Isliye wahan <b>git ko initialize</b> karte ho. Permission milte hi Git folder ko pehchanta hai, aur ab files <b>untracked, tracked, modified, staged</b> aur <b>saved checkpoints (commits)</b> ban sakte hain.</p>
+<pre>git init                    <span class="c"># folder ko Git repo banao</span>
+git status                  <span class="c"># kya change hua?</span>
+git add file.txt            <span class="c"># ek file staging mein</span>
+git add .                   <span class="c"># saari files staging mein</span>
+git commit -m "pehla commit"
+git log                     <span class="c"># poori commit history</span></pre>
+<h3>3 Stages (VS Code ke letters)</h3>
+<div class="tbl"><table>
+<tr><th>Letter</th><th>Matlab</th><th>Samjho</th></tr>
+<tr><td><b>U</b></td><td>Untracked</td><td>Nayi file, Git ko abhi pata nahi</td></tr>
+<tr><td><b>A</b></td><td>Added / Staged</td><td>Commit ke liye ready (trolley mein daala)</td></tr>
+<tr><td><b>C</b></td><td>Committed</td><td>Checkpoint save ho gaya</td></tr>
+</table></div>
+<div class="diag">Working Directory  --git add-->  Staging Area  --git commit-->  Repository
+ (tum likhte ho)                   (trolley)                    (saved checkpoints)</div>
+<pre>git status -s        <span class="c"># short status: staged / unstaged files</span>
+git log --oneline    <span class="c"># saved points ek line mein. Bahar nikalne ke liye q dabao</span>
+git diff             <span class="c"># abhi kya change kiya (unstaged)</span>
+git diff --staged    <span class="c"># staged changes dekho</span></pre>
+<div class="note"><b class="t">Fark</b><code>git status</code> sirf unhe batata hai jo commit nahi hui ya commit ke baad change ho gayi. <code>git log</code> saari commit history dikhata hai.</div>
+<h3>Achha commit message kaise likho</h3>
+<ul><li>Chhota aur clear: <code>add navbar</code>, <code>fix login bug</code></li><li>Present tense use karo. "update" likho, "updated" nahi.</li><li><code>fix</code> ya <code>changes</code> jaisa vague message mat likho.</li></ul>
+
+<h2 id="ignore">5. .gitignore</h2>
+<p>Kuch files Git ko track nahi karni chahiye: passwords, <code>node_modules</code>, build files. Folder mein <code>.gitignore</code> naam ki file banao:</p>
+<pre>node_modules/
+.env
+*.log
+dist/
+.DS_Store</pre>
+<div class="warn"><b class="t">Bahut zaroori</b><code>.env</code> aur API keys kabhi GitHub pe push mat karo. Ek baar push ho gayi to maan lo leak ho gayi, key badalni padegi.</div>
+
+<h2 id="undo">6. Undo / Revert back</h2>
+<p>Teen type ke reset hote hain: <b>soft, mixed, hard</b>.</p>
+<div class="tbl"><table>
+<tr><th>Type</th><th>Commit</th><th>Staging</th><th>Files (code)</th></tr>
+<tr><td><code>--soft</code></td><td>wapas</td><td>jaisa tha</td><td>safe</td></tr>
+<tr><td><code>--mixed</code> (default)</td><td>wapas</td><td>khali</td><td>safe</td></tr>
+<tr><td><code>--hard</code></td><td>wapas</td><td>khali</td><td><b>delete ho jayega!</b></td></tr>
+</table></div>
+<pre>git reset --soft HEAD~1    <span class="c"># 1 commit piche, changes staged rahenge</span>
+git reset HEAD~1           <span class="c"># mixed: changes bachenge, staging khali</span>
+git reset --hard HEAD~1    <span class="c"># 1 step piche, sab hata do</span>
+git reset --hard HEAD~2    <span class="c"># 2 step piche jayega</span></pre>
+<h3>Aur useful undo commands</h3>
+<pre>git restore file.txt            <span class="c"># file ke unsaved changes hatao</span>
+git restore --staged file.txt   <span class="c"># git add wapas lo (unstage)</span>
+git commit --amend -m "naya msg"<span class="c"># last commit ka message badlo</span>
+git revert &lt;commit-id&gt;          <span class="c"># ek naya commit jo purane ko ulta kare</span></pre>
+<div class="warn"><b class="t">Reset vs Revert</b>Team ke saath shared (pushed) code pe <code>reset --hard</code> mat use karo. Wahan <code>git revert</code> safe hai kyunki history nahi tootti.</div>
+
+<h2 id="branch">7. Branches</h2>
+<p>Branch matlab code ki alag copy-line, jahan aap main code ko chhue bina naya feature bana sako.</p>
+<pre>git branch features/navbar     <span class="c"># nayi branch banao</span>
+git branch                     <span class="c"># saari branches dekho (* = abhi yahan ho). q se exit</span>
+git switch features/navbar     <span class="c"># us branch pe jao</span>
+git switch -c feature/add-footer  <span class="c"># banao + switch, dono ek saath</span>
+git branch -d feature/navbar   <span class="c"># delete (merge ke baad)</span>
+git branch -D feature/navbar   <span class="c"># zabardasti delete (unmerged bhi)</span></pre>
+<p>Abhi hum <b>main</b> branch mein hain. Switch karo, kuch likho, add karo, commit karo, phir merge karke wapas main pe aao.</p>
+<div class="note"><b class="t">Naming tip</b><code>feature/login</code>, <code>bugfix/navbar-crash</code>, <code>hotfix/payment</code>. Team mein sab same style follow karo.</div>
+
+<h2 id="merge">8. Merge &amp; Conflict</h2>
+<pre>git switch main
+git merge features/navbar</pre>
+<h3>Merge ke 2 technique</h3>
+<div class="grid">
+<div class="card"><h3>Fast-forward</h3><p>Main branch mein koi naya commit nahi hua. Git bas HEAD ko aage khiska deta hai. Koi extra merge commit nahi.</p></div>
+<div class="card"><h3>3-way merge</h3><p>Main aur feature dono mein alag commits hain. Git dono ko jodke ek naya <b>merge commit</b> banata hai.</p></div>
+</div>
+<div class="diag">Fast-forward:   main: C1 --- C2
+                 feature:          \-- C3 --- C4     =>  main: C1-C2-C3-C4  (HEAD aage)
+
+3-way merge:    main:    C1 --- C2 ------- M   (merge commit)
+                 feature:    \-- C3 --- C4 --/</div>
+<h3>Conflict kab hota hai?</h3>
+<div class="tbl"><table><tr><th>feature.txt</th><th>main</th></tr><tr><td>Hello</td><td>Hello</td></tr><tr><td>Hi</td><td>Hi</td></tr><tr><td><b>Bye</b></td><td><b>Kaise HOO</b></td></tr></table></div>
+<p>3rd line pe dono jagah alag likha hai, merge karne pe <b>conflict</b> hoga. VS Code 3 option dega:</p>
+<ol><li><b>Accept Current Change</b> (main wala)</li><li><b>Accept Incoming Change</b> (feature wala)</li><li><b>Accept Both Changes</b></li></ol>
+<p>Conflict file mein aisa dikhta hai:</p>
+<pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Kaise HOO
+=======
+Bye
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; features/navbar</pre>
+<p>Ye markers hatao, final text rakho, phir:</p>
+<pre>git add feature.txt
+git commit              <span class="c"># merge complete</span>
+git merge --abort       <span class="c"># ya merge cancel karna ho to</span></pre>
+
+<h2 id="stash">9. Git Stash (draft rakhna)</h2>
+<p>Agar aapne code likha, commit nahi kiya, aur branch badalne ki koshish kari, to Git bolta hai "bhai save nahi hai, change delete ho jayega". Tab hum changes ko <b>draft</b> kar sakte hain. Na delete hoga na add hoga, bas beech mein kahin pada rahega. Wapas aake dobara apply kar sakte ho.</p>
+<pre>git switch -c feature/add-footer
+<span class="c"># kuch likha, commit nahi kiya</span>
+git stash               <span class="c"># changes memory mein chale gaye</span>
+git stash list          <span class="c"># saare stash dikhao</span>
+git stash apply         <span class="c"># changes wapas lagao (stash bacha rahega)</span>
+git stash pop           <span class="c"># wapas lagao + stash delete</span>
+git stash clear         <span class="c"># saare stash memory se delete</span></pre>
+<div class="note"><b class="t">Short mein</b>Stash = changes add nahi hain, par memory mein safe hain.</div>
+
+<h2 id="github">10. GitHub Setup</h2>
+<ol>
+<li><code>github.com</code> pe account banao.</li>
+<li>Right-top <b>+</b> &rarr; <b>New repository</b> &rarr; naam, Private / Public chuno &rarr; <b>Create repository</b>.</li>
+<li>Login ka tareeka set karo (password ab terminal pe kaam nahi karta):</li>
+</ol>
+<h3>Authentication: SSH key (recommended)</h3>
+<pre>ssh-keygen -t ed25519 -C "you@example.com"   <span class="c"># Enter Enter Enter</span>
+cat ~/.ssh/id_ed25519.pub                     <span class="c"># ye poora copy karo</span></pre>
+<p>GitHub &rarr; Settings &rarr; <b>SSH and GPG keys</b> &rarr; New SSH key &rarr; paste. Test: <code>ssh -T git@github.com</code>.</p>
+<p><b>Dusra tareeka:</b> HTTPS URL use karo, aur password ki jagah <b>Personal Access Token</b> (Settings &rarr; Developer settings) daalo.</p>
+<h3>Local code ko GitHub pe daalna</h3>
+<p>GitHub repo banate hi jo commands dikhte hain wo terminal pe paste karo:</p>
+<pre>git remote add origin git@github.com:username/repo.git
+git branch -M main
+git push -u origin main
+git remote -v            <span class="c"># remote check karo</span></pre>
+
+<h2 id="team">11. Team Collaboration</h2>
+<p><b>Common steps:</b> main banda folder aur initial files banayega &rarr; use GitHub pe daalega &rarr; collaborators add karega.</p>
+<div class="card"><div class="who">Harsh (main banda / owner)</div>
+<ol><li>Kuch code kiya, GitHub pe <b>new repo</b> banaya (private / public), Create repository.</li>
+<li>GitHub ka diya code terminal pe paste kiya (upar wale commands).</li>
+<li>Repo &rarr; <b>Settings</b> &rarr; <b>Collaborators</b> &rarr; Add people &rarr; Shivam ka GitHub username daalo.</li></ol></div>
+<div class="card"><div class="who">Shivam (collaborator)</div>
+<ol><li>Email pe invitation aayega, <b>Accept</b> karo.</li>
+<li>Repo &rarr; green <b>Code</b> button &rarr; URL copy karo.</li></ol>
+<pre>git clone https://github.com/harsh/project.git
+cd project
+git switch -c feature/navbar    <span class="c"># APNI BRANCH (Imp!)</span>
+git branch                      <span class="c"># check karo</span>
+<span class="c"># kuch code likha...</span>
+git add .
+git commit -m "add navbar feature"
+git push -u origin feature/navbar</pre></div>
+<div class="card"><div class="who">Harsh (merger banda)</div>
+<p>Fetch karega, dekhega, aur sahi laga to merge karega.</p>
+<pre>git fetch
+git branch -a                   <span class="c"># remote branches bhi dikhenge</span>
+git switch feature/navbar       <span class="c"># code check karo</span>
+<span class="c"># agar sahi laga:</span>
+git switch main
+git merge feature/navbar
+git push origin main</pre></div>
+<div class="card"><div class="who">Shivam (updated code wapas lena)</div>
+<pre>git switch main
+git fetch
+git pull</pre></div>
+<div class="note"><b class="t">fetch vs pull</b><code>git fetch</code> sirf naya data download karta hai, tumhara code nahi chhuta. <code>git pull</code> = fetch + merge, yani code bhi update ho jata hai.</div>
+<div class="ok"><b class="t">Golden rules</b>
+&bull; Kaam hamesha apni branch pe, main pe direct kabhi nahi.<br>
+&bull; Kaam shuru karne se pehle <code>git pull</code> karo.<br>
+&bull; Chhote aur frequent commits karo.<br>
+&bull; Push se pehle <code>git status</code> dekh lo.</div>
+
+<h2 id="pr">12. Pull Request <small>(real teams ka tareeka)</small></h2>
+<p>Asli companies mein code seedha merge nahi hota. <b>Pull Request (PR)</b> use hota hai, jisme code merge hone se pehle review hota hai.</p>
+<ol>
+<li>Shivam apni branch push karta hai (<code>git push -u origin feature/navbar</code>).</li>
+<li>GitHub pe yellow banner aata hai &rarr; <b>Compare &amp; pull request</b>.</li>
+<li>Title aur description likho: kya badla, kyun badla.</li>
+<li>Right side mein <b>Reviewers</b> mein Harsh ko chuno &rarr; <b>Create pull request</b>.</li>
+<li>Harsh code dekhta hai, line pe comment deta hai, ya <b>Approve</b> karta hai.</li>
+<li>Sab theek ho to <b>Merge pull request</b>, phir <b>Delete branch</b>.</li>
+<li>Shivam local pe <code>git switch main &amp;&amp; git pull</code> karta hai.</li>
+</ol>
+<div class="note"><b class="t">Pro tip</b>Repo &rarr; Settings &rarr; Branches &rarr; <b>Branch protection rule</b> lagao taaki koi bhi main pe direct push na kar sake, PR zaroori ho.</div>
+<h3>Aur kaam ki cheezein</h3>
+<ul>
+<li><b>Fork:</b> kisi aur ke repo ki apni copy (open source contribute karne ke liye).</li>
+<li><b>Issues:</b> bugs aur tasks track karne ke liye.</li>
+<li><b>README.md:</b> project ka intro, repo ka front page.</li>
+<li><b>Rebase:</b> branch ko main ke upar fir se jodna, history saaf rehti hai. Abhi basics pakke karo, baad mein seekho.</li>
+</ul>
+
+<h2 id="cheat">13. Cheat Sheet</h2>
+<div class="tbl"><table>
+<tr><th>Kaam</th><th>Command</th></tr>
+<tr><td>Repo shuru</td><td><code>git init</code> / <code>git clone URL</code></td></tr>
+<tr><td>Status</td><td><code>git status -s</code></td></tr>
+<tr><td>Stage + commit</td><td><code>git add .</code> &rarr; <code>git commit -m "msg"</code></td></tr>
+<tr><td>History</td><td><code>git log --oneline</code></td></tr>
+<tr><td>Nayi branch + switch</td><td><code>git switch -c name</code></td></tr>
+<tr><td>Merge</td><td><code>git merge name</code></td></tr>
+<tr><td>Branch delete</td><td><code>git branch -d name</code></td></tr>
+<tr><td>Undo commit</td><td><code>git reset --soft HEAD~1</code></td></tr>
+<tr><td>Draft rakho</td><td><code>git stash</code> / <code>git stash pop</code></td></tr>
+<tr><td>GitHub pe bhejo</td><td><code>git push -u origin name</code></td></tr>
+<tr><td>Naya lao</td><td><code>git fetch</code> / <code>git pull</code></td></tr>
+</table></div>
+<h3>Common galtiyan</h3>
+<ul>
+<li><b>"not a git repository":</b> galat folder mein ho ya <code>git init</code> nahi kiya.</li>
+<li><b>push rejected:</b> pehle <code>git pull</code> karo, phir push.</li>
+<li><b>Galat branch pe commit:</b> <code>git reset --soft HEAD~1</code>, <code>git stash</code>, sahi branch pe jao, <code>git stash pop</code>.</li>
+</ul>
+
+<footer>Happy Coding! Practice karte raho 🚀</footer>
+</main>
+</body>
+</html>
